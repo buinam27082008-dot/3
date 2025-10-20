@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gửi Người Đẹp 🌸</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background-color: #ffe6f2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  /* 🌹 Hiệu ứng hoa hồng */
+  .rose {
+    font-size: 60px;
+    opacity: 0;
+    transform: scale(0.5);
+    animation: roseBloom 2s ease forwards;
+  }
+
+  @keyframes roseBloom {
+    0% { opacity: 0; transform: scale(0.5); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  /* 💌 Phong bì thư */
+  .envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: #ff7eb9;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: all 1s ease-in-out;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(50px);
+    animation: fadeUp 1s ease forwards;
+    animation-delay: 2.5s;
+  }
+
+  @keyframes fadeUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 100px solid #ff9ec7;
+    transform-origin: top;
+    transition: transform 1s ease-in-out;
+    border-radius: 15px 15px 0 0;
+  }
+
+  .heart {
+    position: absolute;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 38px;
+    transition: opacity 0.6s ease;
+  }
+
+  /* Mở thư */
+  .envelope.open .flap {
+    transform: rotateX(180deg);
+  }
+
+  .envelope.open .heart {
+    opacity: 0;
+  }
+
+  .message {
+    display: none;
+    background: #fff;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    text-align: center;
+    animation: slideUp 1s ease forwards;
+    max-width: 500px;
+    margin-top: 20px;
+  }
+
+  .message.show {
+    display: block;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .text-hint {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #d63384;
+    font-size: 18px;
+    opacity: 0;
+    animation: fadeIn 1.5s ease forwards;
+    animation-delay: 3s;
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="rose">🌹</div>
+
+<div class="envelope" id="envelope">
+  <div class="flap"></div>
+  <div class="heart">💌</div>
+</div>
+
+<div class="text-hint" id="hint">Chạm để mở thư 💕</div>
+
+<div class="message" id="message">
+  <h2 style="color:#e91e63;">Chúc mừng ngày 20/10 💖</h2>
+  <p>Gửi đến người đẹp,  
+  chúc bạn luôn rạng rỡ, xinh đẹp và hạnh phúc mỗi ngày🌸.<br>
+  <div style="font-size:40px; margin-top:10px;">💐</div>
+</div>
+
+<script>
+  const envelope = document.getElementById('envelope');
+  const message = document.getElementById('message');
+  const hint = document.getElementById('hint');
+
+  envelope.addEventListener('click', () => {
+    envelope.classList.add('open');
+    setTimeout(() => {
+      envelope.style.display = 'none';
+      message.classList.add('show');
+      hint.style.display = 'none';
+    }, 1200);
+  });
+</script>
+
+</body>
+</html>
